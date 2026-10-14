@@ -4,651 +4,665 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Rupa Tharu - CV</title>
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet" />
   <style>
-    /* Base Styles */
+    /* ── COLOR TOKENS ───────────────────────────── */
+    :root {
+      --navy:       #162744;
+      --blue:       #2471A3;
+      --light-blue: #D6EAF8;
+      --accent:     #A93226;  /* crimson — used only on publication bullets */
+      --text:       #2c3e50;
+      --muted:      #5d6d7e;
+      --border:     #cfd8e3;
+      --sidebar-bg: #f5f8fb;
+      --bg:         #ffffff;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
       font-family: 'Roboto', Arial, sans-serif;
-      line-height: 1.6;
-      margin: 0;
-      padding: 0;
-      color: #2c3e50;
-      background: #040f3a;
+      font-size: 11.5pt;
+      line-height: 1.65;
+      color: var(--text);
+      background: #dde4ef;
     }
 
-    .container {
-      width: 85%;
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 30px;
-      background: #ffffff;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-      border-radius: 8px;
-    }
-
-    /* Animated Header */
-    header {
-      position: relative;
-      background: linear-gradient(135deg, #6b97c3, #3498db);
-      color: #130634;
-      padding: 50px 0 70px;
-      border-bottom: 4px solid #2980b9;
-      border-radius: 8px 8px 0 0;
+    /* ── PAGE WRAPPER ─────────────────────────── */
+    .page-wrap {
+      max-width: 1060px;
+      margin: 28px auto;
+      background: var(--bg);
+      box-shadow: 0 6px 28px rgba(0,0,0,.15);
+      border-radius: 4px;
       overflow: hidden;
     }
 
-    header .container {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 30px;
-      position: relative;
-      z-index: 1;
-    }
-
-    header #branding h1 {
-      margin: 0;
-      font-size: 35px;
-      font-weight: 700;
-      letter-spacing: 1px;
-    }
-
-    header #branding h2 {
-      margin-top: -5px;
-      font-size: 22px;
-      font-weight: 400;
-      opacity: 0.9;
-      line-height: 1;
-    }
-
-    header img {
-      height: 130px;
-      width: 130px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 4px solid #fff;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-    }
-
-    /* Data Analysis Animation */
-    .bar-chart {
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      height: 50px;
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-      gap: 15px;
-      padding: 0 20px;
-      opacity: 0.7;
-    }
-
-    .bar {
-      width: 25px;
-      background: rgba(218, 249, 43, 0.9);
-      animation: barAnimation 1.5s ease-in-out infinite alternate;
-      transform-origin: bottom;
-    }
-
-    @keyframes barAnimation {
-      0% { height: 20%; }
-      100% { height: 80%; }
-    }
-
-    .bar:nth-child(1) { animation-delay: 0s; height: 40%; }
-    .bar:nth-child(2) { animation-delay: 0.2s; height: 60%; }
-    .bar:nth-child(3) { animation-delay: 0.4s; height: 30%; }
-    .bar:nth-child(4) { animation-delay: 0.6s; height: 75%; }
-    .bar:nth-child(5) { animation-delay: 0.8s; height: 45%; }
-    .bar:nth-child(6) { animation-delay: 1.0s; height: 65%; }
-
-    /* Rest of the CV Styles */
-    .print-button {
-      position: fixed;
-      top: 20px;
-      right: 20px;
-      padding: 12px 24px;
-      background: #040f3a;
+    /* ── HEADER ───────────────────────────────── */
+    header {
+      background: var(--navy);
       color: #fff;
-      border: none;
-      border-radius: 6px;
-      cursor: pointer;
-      font-size: 16px;
-      transition: background 0.3s ease;
+      padding: 32px 40px 26px;
+      position: relative;
     }
 
-    .print-button:hover {
-      background: #3498db;
+    .name-block h1 {
+      font-family: 'Merriweather', Georgia, serif;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: .3px;
+      color: #fff;
     }
 
-    .section {
-      margin-bottom: 40px;
+    .name-block p {
+      font-size: 12pt;
+      font-weight: 300;
+      color: rgba(255,255,255,.78);
+      margin-top: 5px;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
     }
+
+    /* ── HEADER CONTACT BAR ───────────────────── */
+    .header-contact {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 22px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255,255,255,.18);
+    }
+
+    .header-contact .hc-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 16px;
+    }
+
+    .header-contact .hc-sep {
+      width: 1px;
+      align-self: stretch;
+      background: rgba(255,255,255,.22);
+    }
+
+    .header-contact span,
+    .header-contact a {
+      font-size: 10pt;
+      color: rgba(255,255,255,.85);
+      white-space: nowrap;
+    }
+
+    .header-contact a { text-decoration: none; }
+    .header-contact a:hover { color: #fff; text-decoration: underline; }
+
+    /* ── MAIN ─────────────────────────────────── */
+    .main { padding: 30px 38px; }
+
+    /* ── SECTIONS ─────────────────────────────── */
+    .section { margin-bottom: 30px; }
 
     .section h2 {
-      font-size: 20px;
-      font-weight: 600;
-      color: #34495e;
-      border-bottom: 2px solid #3498db;
-      padding-bottom: 0px; /*heading and underline gap*/
-      margin-bottom: 15px;
+      font-size: 9.5pt;
+      font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.5px;
+      letter-spacing: 2.2px;
+      color: var(--navy);
+      border-bottom: 2px solid var(--blue);
+      padding-bottom: 4px;
+      margin-bottom: 14px;
     }
 
     .section h3 {
-      font-size: 20px;
-      font-weight: 500;
-      color: #2c3e50;
-      margin: 15px 0 8px;
+      font-size: 11.5pt;
+      font-weight: 600;
+      color: var(--navy);
+      margin: 16px 0 3px;
+      line-height: 1.4;
     }
 
-    .section p {
-      margin: 6px 0;
-      color: #7f8c8d;
-    }
+    .section h3 a { color: var(--navy); text-decoration: none; }
+    .section h3 a:hover { color: var(--blue); text-decoration: underline; }
 
-    .section ul {
-      list-style: none;
-      padding-left: 20px;
-      margin: 0;
-    }
+    .section p { font-size: 10.5pt; color: var(--muted); margin: 2px 0 6px; text-align: justify; }
+
+    .section ul { list-style: none; padding-left: 0; margin: 6px 0 0; }
 
     .section ul li {
       position: relative;
-      margin-bottom: 2px;
-      padding-left: 20px;
+      padding-left: 15px;
+      margin-bottom: 4px;
+      font-size: 10.5pt;
+      line-height: 1.55;
+      color: var(--text);
+      text-align: justify;
     }
 
-    .section ul li:before {
-      content: "•";
+    .section ul li::before {
+      content: "▸";
       position: absolute;
       left: 0;
-      color: #3498db;
-      font-size: 18px;
+      color: var(--blue);
+      font-size: 9.5pt;
+      line-height: 1.65;
     }
 
-    .skills.section ul {
-      columns: 2;
-      padding-left: 0;
-    }
-
-    .skills.section li {
-      list-style: none;
-      margin-bottom: 12px;
-      padding-left: 0;
-    }
-
-    .skills.section li:before {
-      content: none;
-    }
-
-    .star-rating {
-      color: #f1c40f;
-      font-size: 14px;
-      margin-left: 5px;
-    }
-
-    .contact,
-    .details,
-    .links {
-      float: right;
-      width: 30%;
-      margin-top: -20px;
-      margin-left: 2%;
-    }
-
-    .contact {
-      margin-left: 0;
-    }
-
-    .main {
-      float: left;
+    /* ── SUMMARY TABLES ───────────────────────── */
+    .cv-table {
       width: 100%;
+      border-collapse: collapse;
+      margin: 0 0 20px;
+      font-size: 10pt;
+      border: 1px solid var(--border);
+      overflow: hidden;
     }
 
-    .clearfix::after {
-      content: "";
-      clear: both;
-      display: table;
+    .cv-table thead { background: var(--navy); color: #fff; }
+
+    .cv-table thead th {
+      padding: 7px 12px;
+      text-align: left;
+      font-weight: 600;
+      font-size: 9pt;
+      letter-spacing: .4px;
     }
 
-    a {
-      color: #3498db;
-      text-decoration: none;
-      transition: color 0.3s ease;
+    .cv-table tbody tr:nth-child(even) { background: #f5f8fb; }
+    .cv-table tbody tr:hover { background: var(--light-blue); }
+
+    .cv-table tbody td {
+      padding: 5px 12px;
+      color: var(--text);
+      border-bottom: 1px solid var(--border);
     }
 
-    a:hover {
-      color: #085d96;
-      text-decoration: underline;
+    /* ── SKILLS GRID ──────────────────────────── */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px 22px;
+      margin-top: 8px;
     }
 
-    .print-header { /* used to not display print header in HTML */
-        display: none;
+    .skill-item { font-size: 10.5pt; line-height: 1.5; }
+    .skill-item b { color: var(--navy); }
+
+    /* ── YEAR LABELS (non-publication sections) ── */
+    .year-label {
+      font-size: 10pt;
+      font-weight: 700;
+      color: var(--navy);
+      margin: 14px 0 6px;
+      letter-spacing: .8px;
     }
-    
-    /* Print Styles */
+
+    /* ── PUBLICATIONS ─────────────────────────── */
+    .pub-year {
+      font-size: 10pt;
+      font-weight: 700;
+      color: var(--blue);
+      margin: 16px 0 6px;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      border-bottom: 1px dashed var(--border);
+      padding-bottom: 3px;
+    }
+
+    .pub-list { list-style: none; padding: 0; margin: 0; }
+
+    .pub-list li {
+      font-size: 10pt;
+      line-height: 1.55;
+      margin-bottom: 10px;
+      padding-left: 15px;
+      position: relative;
+      color: var(--text);
+      text-align: justify;
+    }
+
+    /* Crimson bullets on publications — the single signature element */
+    .pub-list li::before {
+      content: "▸";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-size: 9.5pt;
+      line-height: 1.65;
+    }
+
+    .pub-list li a { color: var(--text); text-decoration: none; }
+    .pub-list li a:hover { color: var(--blue); text-decoration: underline; }
+
+    /* ── LINKS ────────────────────────────────── */
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* ── PRINT BUTTON ─────────────────────────── */
+    .print-btn {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: var(--navy);
+      color: #fff;
+      border: none;
+      padding: 9px 18px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 11pt;
+      font-family: inherit;
+      box-shadow: 0 2px 10px rgba(0,0,0,.22);
+      transition: background .2s;
+      z-index: 100;
+    }
+    .print-btn:hover { background: var(--blue); }
+
+    /* ── PRINT STYLES ─────────────────────────── */
     @media print {
-      body {
-        font-size: 11pt;
-        color: #000;
-        background: #ffffff;
+      @page {
+        margin: 14mm 4mm 14mm 12mm; /* top right bottom left */
+        @bottom-right {
+          content: "Page " counter(page) " of " counter(pages);
+          font-family: 'Roboto', Arial, sans-serif;
+          font-size: 8.5pt;
+          color: #5d6d7e;
+        }
       }
 
-      .container {
-        width: 95%;
-        margin: 0;
-        padding: 20px;
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        color-adjust: exact !important;
+      }
+
+      html, body { background: #fff; }
+
+      .print-btn { display: none; }
+
+      .page-wrap {
         box-shadow: none;
+        max-width: 100%;
+        margin: 0;
         border-radius: 0;
       }
 
-      header,
-      .print-button,
-      .bar-chart {
-        display: none;
-      }
+      /* Tables, lists, and text are allowed to flow naturally across
+         page boundaries — fonts, grid layout, padding, and colors are
+         otherwise inherited unchanged from the screen styles above. */
+    }
 
-      .print-header {
-        display: block;
-        text-align: center;
-        background: #0d2f52;
-        color: #fff;
-        padding: 10px;
-        -webkit-print-color-adjust: exact;
-        color-adjust: exact;
-        margin-bottom: 0px;
-      }
-
-      .print-header h1 {
-        margin: 0;
-        font-size: 20pt;
-        font-weight: 700;
-      }
-
-      .print-header h2 {
-        margin-top: -3px;
-        font-size: 15pt;
-        font-weight: 400;
-        line-height: 1;
-      }
-
-      .sidebar {
-        display: block;
-        overflow: hidden;
-        margin-bottom: 20px;
-      }
-
-      .contact,
-      .details,
-      .links {
-        float: right;
-        width: 30%;
-        margin-top: -3;
-        margin-left: 3%;
-        box-sizing: border-box;
-      }
-
-      .contact {
-        margin-left: 0;
-      }
-
-      .main {
-        clear: both;
-        float: none;
-        width: 100%;
-      }
-
-      a {
-        color: #5ab2ed;
-        text-decoration: none;
-        /* text-decoration: underline; */
-      }
-
-      .section h2 {
-        color: #34495e;
-      }
+    /* ── RESPONSIVE ───────────────────────────── */
+    @media (max-width: 680px) {
+      .header-contact { flex-direction: column; align-items: flex-start; gap: 8px; }
+      .header-contact .hc-sep { display: none; }
+      .skills-grid { grid-template-columns: 1fr; }
+      .main { padding: 24px 20px; }
+      header { padding: 26px 22px 22px; }
     }
   </style>
-
 </head>
 <body>
+
+  <button class="print-btn" onclick="window.print()">Print / Save PDF</button>
+
+  <div class="page-wrap">
+
+    <!-- ═══════════════ HEADER ═══════════════════ -->
     <header>
-        <div class="container">
-            <div id="branding">
-                <h1>Rupa Tharu</a></h1>
-                <!-- <h2>Junior Statistician</h2> -->
-            </div>
-            <img src="static/img.jpg" alt="Profile Image">
+      <div class="name-block">
+        <h1>Rupa Tharu</h1>
+        <p>Biotechnology &nbsp;·&nbsp; Microbiology &nbsp;·&nbsp; Clinical Pathology &nbsp;·&nbsp; Immunology</p>
+        <!-- <p>Junior Statistician</p> -->
+      </div>
+
+      <!-- ═══ CONTACT BAR ═══ -->
+      <div class="header-contact">
+        <div class="hc-group">
+          <span>✉ <a href="mailto:roops.tharu@gmail.com">roops.tharu@gmail.com</a></span>
+          <span>✆ <a href="tel:+918090046437">+91-8090046437</a></span>
         </div>
+        <div class="hc-sep"></div>
+        <div class="hc-group">
+          <span>📍 RT Nagar, Bangalore, 560032</span>
+          <!-- <span>🎂 DOB: 20th December 1993</span> -->
+          <!-- <span>Nationality: Indian</span> -->
         </div>
-        <div class="bar-chart">
-        <div class="bar"></div>
-        <div class="bar"></div>
-        <div class="bar"></div>
-        <div class="bar"></div>
-        <div class="bar"></div>
-        <div class="bar"></div>
+        <div class="hc-sep"></div>
+        <div class="hc-group">
+          <a href="https://www.linkedin.com/in/roopstharu" target="_blank">LinkedIn</a>
+          <a href="https://orcid.org/0009-0005-8482-1555" target="_blank">ORCID</a>
+          <a href="https://scholar.google.com/citations?user=lLsonH0AAAAJ&hl=en" target="_blank">Google Scholar</a>
         </div>
+      </div>
     </header>
 
-    <button class="print-button" onclick="window.print();">Print this page</button>
-    
-    <div class="print-header">
-        <h1>Rupa Tharu</a></h1>
-        <!-- <h2>(Junior Statistician)</h2> -->
-    </div>
+    <!-- ═══════════════ MAIN CONTENT ═════════════ -->
+    <main class="main">
 
-    <div class="container clearfix">
-        <section class="contact">
-            <h2>Contact</h2>
-            <ul>
-                <li>Email:
-                    <a href="mailto:roops.tharu@gmail.com">roops.tharu@gmail.com</a>
-                </li>
-                <li>Phone: <a href="tel:+918090046437">+91-8090046437</a></li>
-            </ul>
-        </section>
+      <!-- ─── ABOUT ME ──────────────────────────────────────────────── -->
+      <section class="section">
+        <h2>About me</h2>
+        <p style="font-size:11pt; color:var(--text); line-height:1.75; text-align:justify;">
+          Biotechnology postgraduate with hands-on experience across molecular biology, clinical diagnostics, and public health research, seeking to apply and strengthen my laboratory, data analysis, and project coordination skills in a research-driven environment.
+        </p>
+      </section>
 
-        <section class="details">
-            <h2>Details</h2>
-            <ul>
-                <li>DOB: 20th December 1993</li>
-                <!-- <li>Nationality: Indian</li> -->
-               <li>Address: Gullargahti Road Balawala, Dehradun, 248001,India</li>
-            </ul>
-        </section>
+      <!-- ─── EMPLOYMENT HISTORY ────────────────────────────────────── -->
+      <section class="section">
+        <h2>Employment History</h2>
 
-        <section class="links">
-            <h2>Links</h2>
-            <ul>
-                <li><a href="https://www.linkedin.com/in/roopstharu" target="_blank">LinkedIn</a></li>
-                <li><a href="https://orcid.org/0009-0005-8482-1555" target="_blank">ORCID</a></li>
-                <li><a href="https://scholar.google.com/citations?user=lLsonH0AAAAJ&hl=en" target="_blank">Google Scholar</a></li>
-            </ul>
-        </section>
+        <!-- Summary table -->
+        <table class="cv-table">
+          <colgroup>
+            <col style="width:20%"><col style="width:26%"><col style="width:32%"><col style="width:22%">
+          </colgroup>
+          <thead>
+            <tr>
+              <th>Position</th>
+              <th>Duration</th>
+              <th>Organization</th>
+              <th>Location</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Project Assistant</td>
+              <td>May 2026 — July 2026 (3 months)</td>
+              <td>Indian Institute of Science (IISc)</td>
+              <td>Bengaluru, India</td>
+            </tr>
+            <tr>
+              <td>Junior Research Fellow</td>
+              <td>August 2024 — April 2025 (9 months)</td>
+              <td>Post Graduate Institute of Medical Education & Research (PGIMER)</td>
+              <td>Chandigarh, India</td>
+            </tr>
+            <tr>
+              <td>Lab Technician</td>
+              <td>March 2024 — July 2024 (5 months)</td>
+              <td>PGIMER</td>
+              <td>Chandigarh, India</td>
+            </tr>
+            <tr>
+              <td>Summer Internship (M.Sc.)</td>
+              <td>January 2023 — June 2023 (6 months)</td>
+              <td>National Agri-Food Biotechnology Institute</td>
+              <td>Mohali, Punjab, India</td>
+            </tr>
+            <tr>
+              <td>Summer Internship (B.Sc.)</td>
+              <td>March 2021 — September 2021 (7 months)</td>
+              <td>Max Super Speciality Hospital</td>
+              <td>Mohali, Punjab, India</td>
+            </tr>
+            <!-- <tr>
+              <td>Lab Technician</td>
+              <td>September 2015 — July 2017 (1 year 11 months)</td>
+              <td>New Palpali Pathology</td>
+              <td>Rupandehi, Nepal</td>
+            </tr>
+            <tr>
+              <td>Lab Internship</td>
+              <td>February 2015 — July 2015 (6 months)</td>
+              <td>Lumbini Zonal Hospital</td>
+              <td>Butwal, Nepal</td>
+            </tr> -->
+          </tbody>
+        </table>
 
-        <div class="main">
-            <section class="profile section">
-                <h2>About me</h2>
-                <p>To learn skill sets which can help me in prioritising my career goals and adhere to workplace environment.</p>
-            </section>
-    
-            <section class="employment section">
-                <h2>Employment History</h2>
-                
-                <table style="width: 100%; border-collapse: separate; border-spacing: 20px 10px; border-bottom: 2px dashed #ccc; padding-bottom: 10px;">
-                    <thead>
-                        <tr>
-                            <th style="text-align: left; padding-right: 30px;">Position</th>
-                            <th style="text-align: left; padding-right: 30px;">Duration</th>
-                            <th style="text-align: left; padding-right: 30px;">Organization</th>
-                            <th style="text-align: left;">Location</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td style="padding-right: 30px;">Junior Research Fellow</td>
-                            <td style="padding-right: 30px;">August 2024 — April 2025 (9 months)</td>
-                            <td style="padding-right: 30px;">PGIMER</td>
-                            <td>Chandigarh, India</td>
-                        </tr>
-                        <tr>
-                            <td style="padding-right: 30px;">Lab Technician</td>
-                            <td style="padding-right: 30px;">March 2024 — July 2024 (5 months)</td>
-                            <td style="padding-right: 30px;">PGIMER</td>
-                            <td>Chandigarh, India</td>
-                        </tr>
-                        <tr>
-                            <td style="padding-right: 30px;">Summer Internship (M.Sc.)</td>
-                            <td style="padding-right: 30px;">January 2023 — June 2023 (6 months)</td>
-                            <td style="padding-right: 30px;">National Agri-Food Biotechnology Institute (NABI)</td>
-                            <td>Mohali, Punjab, India</td>
-                        </tr>
-                        <tr>
-                            <td style="padding-right: 30px;">Summer Internship (B.Sc.)</td>
-                            <td style="padding-right: 30px;">March 2021 — September 2021 (7 months)</td>
-                            <td style="padding-right: 30px;">Max Super Speciality Hospital</td>
-                            <td>Mohali, Punjab, India</td>
-                        </tr>
-                        <!-- <tr>
-                            <td style="padding-right: 30px;">Lab Technician</td>
-                            <td style="padding-right: 30px;">September 2015 — July 2017 (1 year 11 months)</td>
-                            <td style="padding-right: 30px;">New Palpali Pathology</td>
-                            <td>Rupandehi, Nepal</td>
-                        </tr>
-                        <tr>
-                            <td style="padding-right: 30px;">Lab Internship</td>
-                            <td style="padding-right: 30px;">February 2015 — July 2015 (6 months)</td>
-                            <td style="padding-right: 30px;">Lumbini Zonal Hospital</td>
-                            <td>Butwal, Nepal</td>
-                        </tr> -->
-                    </tbody>
-                </table>
+        <!-- Project Assistant ───────────────────────────────────────── -->
+        <h3>Project Assistant, <a href="http://www.iisc.ac.in" target="_blank">Department of Developmental Biology and Genetics, IISc, Bengaluru,</a> India</h3>
+        <p>May 2026 — July 2026</p>
+        <ul>
+          <li>Performed recombinant protein purification via affinity chromatography (His-tag/Ni-NTA); optimized conditions for downstream applications.</li>
+          <li>Isolated plasmid DNA from E. coli by alkaline lysis; assessed quality by spectrophotometry and agarose gel electrophoresis.</li>
+          <li>Ran SDS-PAGE gels for protein separation and interpretation of banding patterns.</li>
+          <li>Performed restriction enzyme digestion of plasmid DNA for cloning, verification, and construct confirmation.</li>
+          <li>Prepared chemically competent E. coli cells and performed heat-shock transformation.</li>
+          <li>Maintained laboratory inventory, tracking consumables and ensuring timely availability of reagents and supplies.</li>
+          <li>Coordinated laboratory procurement: quotations, vendor and price comparison, purchasing, order tracking, and record-keeping. </li>
+        </ul>
 
-                <h3>Junior Research Fellow, <a href="https://pgimer.edu.in/" target="_blank">Department of Community Medicine and School of Public Health, PGIMER, Chandigarh,</a> India</h3>
-                <p>August 2024 — April 2025</p>
-                <ul>
-                    <li>Worked on the Project titled “Leveraging “MERA” (Millets for Encouraging soil Restoration and healthy food accessibility) initiative for Boosting Farmers Income and consumer health".</li>
-                    <li>Coordinated with team members to plan and execute events, such as the Cyclothon, E-Ghosti, and E-Rasoi, and managed project-related tasks, including budgeting, expenses, and reporting.</li>
-                    <li>Conducted field visits to collect data for projects, including the Mission Tandrust Punjab project, and ensured data quality and accuracy.</li>
-                    <li>Coordinated with various stakeholders, including team members, vendors, and government officials, to ensure smooth project execution and resolve issues.</li>
-                    <li>Entered data into various software systems, analyzed data, and prepared reports for projects, including the MERA and MTP projects.</li>
-                    <li>Managed equipment and resources, including procurement, maintenance, and inventory management.</li>
-                    <li>Planned and executed events, including conferences, workshops, and seminars, and ensured timely and successful completion of events.</li>
-                    <li>Research Paper wrtting and Documentation.</li>
-                </ul>
-                <h3>Lab Technician, <a href="https://pgimer.edu.in/" target="_blank">Department of Community Medicine and School of Public Health, PGIMER, Chandigarh,</a> India</h3>
-                <p>March 2024 — July 2024</p>
-                <ul>
-                    <li>Worked on the Project titled “Leveraging “MERA” (Millets for Encouraging soil Restoration and healthy food accessibility) initiative for Boosting Farmers Income and consumer health".</li>
-                    <li>Assisted in laboratory and administrative tasks, including data collection, blood sample collection, and documentation.</li>
-                    <li>Conducted field visits to collect data for projects, including the Mission Tandrust Punjab project, and ensured data quality and accuracy.</li>
-                    <li>Maintained accurate and up-to-date records of project activities, including documentation, reports, and expenses.</li>
-                    <li>Assisted in research activities, including literature reviews, data analysis, and manuscript preparation, and supported academic events, such as seminars and workshops.</li>
-                    <li>Provided administrative support, including preparing letters, reports, and other documents, and maintaining office records and files.</li>
-                </ul>
-                <h3>Summer Internship (M.Sc.), <a href="https://nabi.res.in/" target="_blank"> National Agri-Food Biotechnology Institute (NABI), Mohali,</a> Punjab, India</h3>
-                <p>January 2023 — June 2023</p>
-                <ul>
-                    <li>Worked on the project titled “Human Faecal Microbiota Modulation by Newly Developed Synbiotic Blend: An In-vitro Study”.</li>
-                    <li>Assisted in designing and conducting in-vitro experiments to evaluate the effect of synbiotic formulations on gut microbiota composition.</li>
-                    <li>Performed microbial culture, DNA extraction, and quantitative analysis using molecular biology techniques.</li>
-                    <li>Analyzed experimental data to assess changes in microbial diversity and metabolic activity.</li>
-                    <li>Maintained detailed laboratory records and contributed to discussions on data interpretation and experimental optimization.</li>
-                </ul>
-                <h3>Summer Internship (B.Sc.), <a href="https://www.maxhealthcare.in/hospital-network/max-super-speciality-hospital-mohali" target="_blank">Max Super Speciality Hospital, Mohali,</a> Punjab, India</h3>
-                <p>March 2021 — September 2021</p>
-                <ul>
-                    <li>Assisted in clinical laboratory operations, including sample reception, preparation, and analysis under supervision.</li>
-                    <li>Observed diagnostic testing in departments such as hematology, biochemistry, and microbiology.</li>
-                    <li>Gained practical experience in operating automated analyzers and interpreting preliminary test results.</li>
-                    <li>Ensured adherence to quality control and biosafety standards within the laboratory environment.</li>
-                    <li>Collaborated with multidisciplinary medical teams to understand patient-centered diagnostic workflows.</li>
-                </ul>
+        <!-- Junior Research Fellow ──────────────────────────────────── -->
+        <h3>Junior Research Fellow, <a href="https://pgimer.edu.in/" target="_blank">Department of Community Medicine and School of Public Health, PGIMER, Chandigarh,</a> India</h3>
+        <p>August 2024 — April 2025</p>
+        <ul>
+          <li>Worked on the Project titled “Leveraging “MERA” (Millets for Encouraging soil Restoration and healthy food accessibility) initiative for Boosting Farmers Income and consumer health".</li>
+          <li>Coordinated and executed events with the team (Cyclothon, E-Ghosti, E-Rasoi, conferences, workshops, seminars) and managed budgeting, expenses, and reporting.</li>
+          <li>Conducted field visits and data collection (incl. Mission Tandrust Punjab), ensuring data quality and accuracy.</li>
+          <li>Coordinated with various stakeholders, including team members, vendors, and government officials, to ensure smooth project execution and resolve issues.</li>
+          <li>Entered and analyzed data in project software systems; prepared reports for the MERA and MTP projects.</li>
+          <li>Managed laboratory equipment and resources: procurement documentation, maintenance, and inventory.</li>
+          <li>Research paper writing and documentation.</li>
+        </ul>
 
-                <!-- <h3>Lab Technician, New Palpali Pathology, Rupandehi, Nepal</h3>
-                <p>1st September 2015 — 30th July 2017</p>
-                <ul>
-                    <li>Collected, labeled, and processed patient specimens including blood, urine, and stool samples.</li>
-                    <li>Performed laboratory tests such as hematology, biochemistry, and microbiology using standard protocols.</li>
-                    <li>Maintained and calibrated laboratory instruments to ensure accuracy and reliability of test results.</li>
-                    <li>Prepared and analyzed slides under microscopes to identify abnormalities.</li>
-                    <li>Recorded, verified, and reported test results to medical professionals promptly.</li>
-                    <li>Followed safety protocols and maintained cleanliness and sterility in the lab environment.</li>
-                </ul>
+        <!-- Lab Technician ─────────────────────────────────────────── -->
+        <h3>Lab Technician, <a href="https://pgimer.edu.in/" target="_blank">Department of Community Medicine and School of Public Health, PGIMER, Chandigarh,</a> India</h3>
+        <p>March 2024 — July 2024</p>
+        <ul>
+          <li>Worked on the Project titled “Leveraging “MERA” (Millets for Encouraging soil Restoration and healthy food accessibility) initiative for Boosting Farmers Income and consumer health".</li>
+          <li>Assisted with laboratory and administrative tasks: data collection, blood sample collection, and documentation.</li>
+          <li>Conducted field visits and data collection (incl. Mission Tandrust Punjab), ensuring data quality and accuracy.</li>
+          <li>Maintained records of project activities: documentation, reports, and expenses.</li>
+          <li>Assisted with literature reviews, data analysis, and manuscript preparation; supported seminars and workshops.</li>
+          <li>Provided administrative support: letters, reports, documents, and office records.</li>
+        </ul>
 
-                <h3>Lab Internship, Lumbini Zonal Hospital, Butwal, Nepal</h3>
-                <p>8th February 2015 — 26th July 2015</p>
-                <ul>
-                    <li>Assisted senior laboratory technicians in performing diagnostic tests and sample analysis.</li>
-                    <li>Learned and practiced techniques in hematology, microbiology, and clinical biochemistry.</li>
-                    <li>Observed and participated in specimen collection, labeling, and preparation procedures.</li>
-                    <li>Gained hands-on experience with laboratory instruments and safety protocols.</li>
-                    <li>Documented test results and maintained records under supervision to ensure data accuracy.</li>
-                </ul> -->
-            </section>
-    
-            <section class="education section">
-                <h2>Education</h2>
-                
-                <table style="width: 100%; border-collapse: separate; border-spacing: 20px 10px; border-bottom: 2px dashed #ccc; padding-bottom: 10px;">
-                    <thead>
-                        <tr>
-                            <th style="text-align: left; padding-right: 30px;">Degree</th>
-                            <th style="text-align: left; padding-right: 30px;">Duration</th>
-                            <th style="text-align: left; padding-right: 30px;">Institution</th>
-                            <th style="text-align: left;">Supervisor</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td style="padding-right: 30px;">M.Sc. Biotechnology</td>
-                            <td style="padding-right: 30px;">Aug 2021 — July 2023</td>
-                            <td style="padding-right: 30px;">Chandigarh University, Punjab, India</td>
-                            <td> Dr Geetika M. Ahlawat </td>
-                        </tr>
-                        <tr>
-                            <td style="padding-right: 30px;">B.Sc. MLT</td>
-                            <td style="padding-right: 30px;">Aug 2017 — July 2021</td>
-                            <td style="padding-right: 30px;">HNBGU, Uttarakhand, India</td>
-                            <td> - </td>
-                        </tr>
-                    </tbody>
-                </table>
+        <!-- Summer Internship (M.Sc.) ──────────────────────────────── -->
+        <h3>Summer Internship (M.Sc.), <a href="https://nabi.res.in/" target="_blank"> National Agri-Food Biotechnology Institute (NABI), Mohali,</a> Punjab, India</h3>
+        <p>January 2023 — June 2023</p>
+        <ul>
+          <li>Worked on the project titled “Human Faecal Microbiota Modulation by Newly Developed Synbiotic Blend: An In-vitro Study”.</li>
+          <li>Assisted in designing and conducting in-vitro experiments on synbiotic effects on gut microbiota composition.</li>
+          <li>Performed microbial culture, DNA extraction, and quantitative analysis.</li>
+          <li>Analyzed data on changes in microbial diversity and metabolic activity.</li>
+          <li>Maintained laboratory records and contributed to data interpretation and experimental optimization.</li>
+        </ul>
 
-                <h3>M.Sc. Biotechnology, University Institute of Biotechnology, <a href="https://www.cuchd.in/" target="_blank">Chandigarh University, </a> Punjab, India</h3>
-                <p>Aug 2021 — July 2023</p>
-                <p>Dissertation Title: "Human Faecal Microbiota Modulation by Newly Developed Synbiotic Blend: An In-vitro Study".</p>
-                <ul>
-                    <li>Designed and executed in-vitro experimental models to evaluate the impact of synbiotic formulations on gut microbial composition and metabolic activity.</li>
-                    <li>Performed microbial culturing, anaerobic handling techniques, DNA extraction, and molecular analysis.</li>
-                    <li>Applied quantitative and qualitative analytical methods to assess microbial diversity and functional changes.</li>
-                    <li>Conducted statistical analysis and interpreted experimental datasets using appropriate bioinformatics tools.</li>
-                    <li>Gained hands-on training in molecular biology techniques including PCR, gel electrophoresis, and nucleic acid quantification.</li>
-                    <li>Studied advanced subjects such as Molecular Biology, Microbial Genetics, Immunology, Bioprocess Technology, and Bioinformatics.</li>
-                    <li>Prepared and presented research findings in seminars, departmental reviews, and academic discussions.</li>
-                    <li>Developed scientific writing skills through dissertation drafting, literature review synthesis, and structured data presentation.</li>
-                    <li>Maintained detailed laboratory notebooks and ensured adherence to research ethics and laboratory safety protocols.</li>
-                    <li><strong>Result:</strong> 7.42 CGPA</li>
-                </ul>
-                
-                <h3>B.Sc. Medical Laboratory Technology (BMLT), <a href="https://www.hnbgu.ac.in/home" target="_blank">Hemvati Nandan Bahuguna Garhwal University,</a> Uttarakhand, India</h3>
-                <p>Aug 2017 — July 2021</p>
-                <ul>
-                    <li>Medical Microbiology: Performed blood sample collection using aseptic techniques; prepared and sterilized culture media; conducted bacterial culture and sensitivity testing; performed diagnostic tests including Widal, CRP, RA, and ASO; gained exposure to tissue culture techniques.</li>
-                    <li>Clinical Biochemistry: Conducted biochemical analyses including Liver Function Tests (LFT), Fasting Blood Glucose (FBG), and Kidney Function Tests (KFT); operated semi-automated analyzers and ensured quality control procedures.</li>
-                    <li>Haematology: Performed Complete Blood Count (CBC), peripheral smear preparation and examination, erythrocyte sedimentation rate (ESR), and ABO and Rh blood grouping.</li>
-                    <li>Histopathology and Cytology: Prepared tissue sections; performed Haematoxylin and Eosin (H&E) staining; assisted in microscopic examination for pathological evaluation.</li>
-                    <li>Maintained laboratory records, adhered to biosafety guidelines, and ensured proper waste disposal and infection control practices.</li>
-                    <li>Result: 71.08%</li>
-                </ul>
-            </section>
+        <!-- Summer Internship (B.Sc.) ──────────────────────────────── -->
+        <h3>Summer Internship (B.Sc.), <a href="https://www.maxhealthcare.in/hospital-network/max-super-speciality-hospital-mohali" target="_blank">Max Super Speciality Hospital, Mohali,</a> Punjab, India</h3>
+        <p>March 2021 — September 2021</p>
+        <ul>
+          <li>Assisted in clinical laboratory operations: sample reception, preparation, and analysis.</li>
+          <li>Observed diagnostic testing in hematology, biochemistry, and microbiology.</li>
+          <li>Operated automated analyzers and interpreted preliminary test results.</li>
+          <li>Adhered to quality control and biosafety standards.</li>
+          <li>Collaborated with multidisciplinary medical teams on patient-centered diagnostic workflows.</li>
+        </ul>
 
-    
-            <section class="skills section">
-                <h2>Skills</h2>
-                <ul>
-                    <li>Project Management <span class="star-rating">★★★★☆</span></li>
-                    <li>R, STATA <span class="star-rating">★★★★☆</span></li>
-                    <li>Mice Handling <span class="star-rating">★★★★☆</span></li>
-                    <li>Intravenous Blood Sampling <span class="star-rating">★★★★☆</span></li>
-                    <li>Data Analysis <span class="star-rating">★★★☆☆</span></li>
-                    <li>ELISA, RNA/DNA Extraction, RT-PCR, HPLC <span class="star-rating">★★★☆☆</span></li>
-                    <li>Agrose gel Electrophoresis<span class="star-rating">★★★★☆</span></li>
-                    <li>Auto-Analyzer<span class="star-rating">★★★☆☆</span></li>
-                    <li>Organising and conducting Field Work<span class="star-rating">★★★★☆</span></li>
-                    <li>Public Health Events and Capacity Building<span class="star-rating">★★★★☆</span></li>
-                    <li>MS Office<span class="star-rating">★★★★☆</span></li>
-                    <li>Languages: English and Hindi<span class="star-rating">★★★★☆</span></li>
-                </ul>
-            </section>
-    
-            <section class="publications section">
-                <h2>Published/Accepted Research (Last 5 years)</h2>
-                <ul>
-                    <h8>
-                        <strong>2026</strong>
-                        <ul>
-                            <li><a href="https://doi.org/10.1016/j.cegh.2025.102262" target="_blank"> <strong> Tharu, R., </strong> Kushwaha, S., Srivastava, R., Jearth, V., Kaushal, N., Singh, A.K., Khandelwal, S., Khanna, P. (2026). Burden of Anemia in Inflammatory Bowel Disease: A Systematic Review and Meta-analysis. Clinical epidemiology and global health (Elsevier). 11, 102262. Doi: https://doi.org/10.1016/j.cegh.2025.102262 (IF: 1.7)</a></li>
-                        </ul>
-                    </h8>
-                    <h8>
-                        <strong>2025</strong>
-                        <ul>
-                            <li><a href= "https://doi.org/10.1016/j.microb.2025.100512"  target="_blank"> Rawat, A., Bhattacharya, A.,<strong>Tharu, R.,</strong> Maurya, R., Bhadada, K.S.,  Bishnoi, M., </strong> Kondepudi, K.K., (2025). Modulatory effects of synbiotic blend on selected human fecal bacteria and TNFα + LPS-induced inflammation in human intestinal epithelial cells</a></li>
-                        </ul>
-                    </h8>
-                    <h8>
-                        <strong>2024</strong>
-                        <ul>
-                            <li><a href= "https://doi.org/10.1016/j.cegh.2023.101497" target="_blank"> <strong>Tharu, R.,</strong> Ahlawat, G. M., Kushwaha, S., & Khanna, P. (2024). Gut microbiota disparities between active Crohn's disease and healthy controls: A global systematic review. Clinical Epidemiology and Global Health, 101497.(IF: 2.5) </a></li>
-                        </ul>
-                    </h8>
-                </ul>
-                <h2>Pre-prints</h2>
-                <ul>
-                    <h8>
-                        <ul>
-                            <li>Kushwaha, S., Srivastava, R., Bhadada, S.K., Thakur, JS., Sagar, V., <strong>Tharu, R., </strong> Khanna, P.* (2024). Reliability and Structure of Diabetes Diet Adherence Scale (D-DAS): A Follow-up Study among Type 2 Diabetes Patients of India. Medaxiv </a></li>
-                        </ul>
-                    </h8>
-                </ul>
-            </section>   
-            <section class="presentations section">
-                <h2>Research Work Presentations</h2>
-                <ul>
-                    <h8>
-                        <strong>2024</strong>
-                        <ul>
-                            <li>Presentation on the topic "Gut microbiota disparities between active crohn's disease and healthy controls: A global systematic review", 26th October 2024, Organised by Cochrane India conclave, AIIMS Rishikesh, India.</li>
-                        </ul>
-                    </h8>
-                </ul>
-            </section>    
-            <section class="training section">
-                <h2>Workshop/Training/CME/Courses Attended</h2>
-                <ul>
-                    <h8>
-                        <strong>2022</strong>
-                        <ul>
-                            <li>Basic Techniques in Industrial Microbiology and Biotechnology, 19th-22nd Jan, CSIR-IIIM, Jammu, India.</li>
-                        </ul>
-                    </h8>
-                    <h8>
-                        <strong>2020</strong>
-                        <ul>
-                            <li>Attended webinar on topic “Support Breastfeeding for A Healthier Planet” on 7th August
-                                2020 organised by Department of Community Medicine and School of Public Health, PGIMER, Chandigarh, India.</li>
-                            <li>Attended webinar on topic “Herb & Nutraceuticals as Immune Boosters” on 14th October
-                                2020 organised by Sardar Bhagwan Singh University, Balawala, Dehradun, India.</li>
-                        </ul>
-                    </h8>
-                </ul>
-            </section>    
-            <section class="fellowships section">
-                <h2>Awards</h2>
-                <ul>
-                    <h8>
-                        <strong>2020</strong>
-                        <ul>
-                            <li><strong>3rd Position </strong> in BMLT at Sardar Bhagwan Singh Post Graduatated Institute Biomedical Research Science, Balawala, Dehradun, India.</li>
-                        </ul>
-                    </h8>
-                </ul>
-            </section>
-            <section class="references section">
-                <h2>References (Available on Request)</h2>
-                <ul>
-                    <li>Dr Poonam Khanna (Additional Professor), Department of Community Medicine and School of Public Health, PGIMER - <a href="mailto:poonamkhanna05@gmail.com">poonamkhanna05@gmail.com</a></li>
-                    <li>Dr Kanthi Kiran Kondepudi, Scientist-E, National Agri-Food Biotechnology Institute, Mohali, Punjab, India - <a href="mailto:kiran@nabi.res.in">kiran@nabi.res.in</a></li>
-                    <li>Dr Savitesh Kushwaha, Statistician, Indian Institute of Science, Bangalore, Karnataka - <a href="mailto:saviteshk@outlook.com">saviteshk@outlook.com</a></li>              
-                </ul>
-            </section>
+        <!-- <h3>Lab Technician, New Palpali Pathology, Rupandehi, Nepal</h3>
+        <p>1st September 2015 — 30th July 2017</p>
+        <ul>
+          <li>Collected, labeled, and processed patient specimens including blood, urine, and stool samples.</li>
+          <li>Performed laboratory tests such as hematology, biochemistry, and microbiology using standard protocols.</li>
+          <li>Maintained and calibrated laboratory instruments to ensure accuracy and reliability of test results.</li>
+          <li>Prepared and analyzed slides under microscopes to identify abnormalities.</li>
+          <li>Recorded, verified, and reported test results to medical professionals promptly.</li>
+          <li>Followed safety protocols and maintained cleanliness and sterility in the lab environment.</li>
+        </ul>
+
+        <h3>Lab Internship, Lumbini Zonal Hospital, Butwal, Nepal</h3>
+        <p>8th February 2015 — 26th July 2015</p>
+        <ul>
+          <li>Assisted senior laboratory technicians in performing diagnostic tests and sample analysis.</li>
+          <li>Learned and practiced techniques in hematology, microbiology, and clinical biochemistry.</li>
+          <li>Observed and participated in specimen collection, labeling, and preparation procedures.</li>
+          <li>Gained hands-on experience with laboratory instruments and safety protocols.</li>
+          <li>Documented test results and maintained records under supervision to ensure data accuracy.</li>
+        </ul> -->
+      </section>
+
+      <!-- ─── EDUCATION ─────────────────────────────────────────────── -->
+      <section class="section">
+        <h2>Education</h2>
+
+        <!-- Summary table -->
+        <table class="cv-table">
+          <colgroup>
+            <col style="width:28%"><col style="width:22%"><col style="width:32%"><col style="width:18%">
+          </colgroup>
+          <thead>
+            <tr>
+              <th>Degree</th>
+              <th>Duration</th>
+              <th>Institution</th>
+              <th>Supervisor</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>M.Sc. Biotechnology</td>
+              <td>Aug 2021 — July 2023</td>
+              <td>Chandigarh University, Punjab, India</td>
+              <td>Dr Geetika M. Ahlawat</td>
+            </tr>
+            <tr>
+              <td>B.Sc. MLT</td>
+              <td>Aug 2017 — July 2021</td>
+              <td>H.N.B.Garhwal University, Garhwal, Uttarakhand</td>
+              <td>-</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <!-- M.Sc. Biotechnology ─────────────────────────────────────── -->
+        <h3>M.Sc. Biotechnology, University Institute of Biotechnology, <a href="https://www.cuchd.in/" target="_blank">Chandigarh University, </a> Punjab, India</h3>
+        <p>Aug 2021 — July 2023</p>
+        <p>Dissertation Title: "Human Faecal Microbiota Modulation by Newly Developed Synbiotic Blend: An In-vitro Study".</p>
+        <ul>
+          <li>Designed and executed in-vitro models assessing synbiotic effects on gut microbial composition and metabolic activity.</li>
+<li>Microbial culturing, anaerobic handling, DNA extraction, molecular analysis, PCR, gel electrophoresis, and nucleic acid quantification.</li>
+<li>Quantitative and qualitative assessment of microbial diversity and functional change; statistical analysis using bioinformatics tools.</li>
+<li>Coursework: Molecular Biology, Microbial Genetics, Immunology, Bioprocess Technology, and Bioinformatics.</li>
+<li>Presented findings in seminars, departmental reviews, and academic discussions; scientific writing through dissertation drafting and literature review synthesis.</li>
+<li>Maintained laboratory notebooks; adhered to research ethics and safety protocols.</li>
+<li><strong>Result:</strong> 7.42 CGPA</li>
+        </ul>
+
+        <!-- B.Sc. MLT ───────────────────────────────────────────────── -->
+        <h3>B.Sc. Medical Laboratory Technology, <a href="https://www.hnbgu.ac.in/home" target="_blank">Hemvati Nandan Bahuguna Garhwal University,</a> Uttarakhand, India</h3>
+        <p>Aug 2017 — July 2021 &nbsp;·&nbsp; <strong>Result: 71.08%</strong></p>
+        <ul>
+          <li>Medical Microbiology: Aseptic blood sample collection; culture media preparation and sterilization; bacterial culture and sensitivity testing; diagnostic tests including Widal, C-Reactive Protein, Rheumatoid Factor, and Anti-Streptolysin O; tissue culture exposure.</li>
+          <li>Clinical Biochemistry: Liver Function Tests, Fasting Blood Glucose, and Kidney Function Tests; semi-automated analyzers and quality control.</li>
+          <li>Haematology: Complete Blood Count, peripheral smear preparation and examination, erythrocyte sedimentation rate, and ABO and Rhesus blood grouping.</li>
+          <li>Histopathology and Cytology: Tissue section preparation; Haematoxylin and Eosin staining; microscopic examination for pathological evaluation; maintained laboratory records and adhered to biosafety, waste disposal, and infection control.</li>
+        </ul>
+      </section>
+
+      <!-- ─── SKILLS ────────────────────────────────────────────────── -->
+      <section class="section">
+        <h2>Skills</h2>
+
+        <div class="skills-grid">
+          <div class="skill-item"><b>Statistical &amp; Analytical:</b> R, PYTHON · Data Analysis</div>
+          <div class="skill-item"><b>Molecular &amp; Protein Techniques:</b> Recombinent Protein Purification · Transfromation Efficiency · Plasmid Isolation · Restriction Digestion · SDS-PAGE Gel Electrophoresis</div>
+          <div class="skill-item"><b>Microbiology &amp; Diagnostics:</b> ELISA, RNA/DNA Extraction, RT-PCR, HPLC · Agrose gel Electrophoresis · Auto-Analyzer · Mice Handling · Intravenous Blood Sampling</div>
+          <div class="skill-item"><b>Project &amp; Field Work:</b> Project Management · Organising and conducting Field Work · Public Health Events and Capacity Building</div>
+          <div class="skill-item"><b>Software &amp; Tools:</b> MS Office</div>
+          <div class="skill-item"><b>Languages:</b> English and Hindi</div>
         </div>
-    </body>
-    </html>
-    
+      </section>
+
+      <!-- ─── PUBLICATIONS ──────────────────────────────────────────── -->
+      <section class="section">
+        <h2>Published/Accepted Research (Last 5 years)</h2>
+
+        <div class="pub-year">2026</div>
+        <ul class="pub-list">
+          <li>
+            <a href="https://doi.org/10.1007/s13410-026-01740-w" target="_blank">
+              Kushwaha S, Srivastava R, Bhadada SK, Thakur JS, Sagar V, <strong>Tharu R</strong>, Khanna P*. (2026). Reliability and Structure of Diabetes Diet Adherence Scale (D-DAS): A Follow-up Study among Type 2 Diabetes Patients of India. <i>Int J Diabetes Dev Ctries.</i> (IF:1.0)
+            </a>
+          </li>
+          <li>
+            <a href="https://doi.org/10.1016/j.cegh.2025.102262" target="_blank">
+              <strong>Tharu, R.,</strong> Kushwaha, S., Srivastava, R., Jearth, V., Kaushal, N., Singh, A.K., Khandelwal, S., Khanna, P. (2026). Burden of Anemia in Inflammatory Bowel Disease: A Systematic Review and Meta-analysis. <i>Clinical epidemiology and global health</i> (Elsevier). 11, 102262. (IF: 1.7)
+            </a>
+          </li>
+        </ul>
+
+        <div class="pub-year">2025</div>
+        <ul class="pub-list">
+          <li>
+            <a href="https://doi.org/10.1016/j.microb.2025.100512" target="_blank">
+              Rawat, A., Bhattacharya, A., <strong>Tharu, R.,</strong> Maurya, R., Bhadada, K.S., Bishnoi, M., Kondepudi, K.K., (2025). Modulatory effects of synbiotic blend on selected human fecal bacteria and TNFα + LPS-induced inflammation in human intestinal epithelial cells. <i>The Microbe</i>, 8, 100512. (IF: 3.9)
+            </a>
+          </li>
+        </ul>
+
+        <div class="pub-year">2024</div>
+        <ul class="pub-list">
+          <li>
+            <a href="https://doi.org/10.1016/j.cegh.2023.101497" target="_blank">
+              <strong>Tharu, R.,</strong> Ahlawat, G. M., Kushwaha, S., &amp; Khanna, P. (2024). Gut microbiota disparities between active Crohn's disease and healthy controls: A global systematic review. <i>Clinical Epidemiology and Global Health</i>, 101497. (IF: 2.5)
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <!-- ─── PRE-PRINTS ────────────────────────────────────────────── -->
+      <!-- Now published in Int J Diabetes Dev Ctries (2026); moved to the publications list above.
+      <section class="section">
+        <h2>Pre-prints</h2>
+        <ul class="pub-list">
+          <li>
+            Kushwaha, S., Srivastava, R., Bhadada, S.K., Thakur, JS., Sagar, V., <strong>Tharu, R.,</strong> Khanna, P.* (2024). Reliability and Structure of Diabetes Diet Adherence Scale (D-DAS): A Follow-up Study among Type 2 Diabetes Patients of India. Medaxiv
+          </li>
+        </ul>
+      </section>
+      -->
+
+      <!-- ─── PRESENTATIONS ─────────────────────────────────────────── -->
+      <section class="section">
+        <h2>Research Work Presentations</h2>
+        <ul>
+          <li>
+            <b>2024</b> — Presentation on the topic "Gut microbiota disparities between active crohn's disease and healthy controls: A global systematic review", 26th October 2024, Organised by Cochrane India conclave, AIIMS Rishikesh, India.
+          </li>
+        </ul>
+      </section>
+
+      <!-- ─── WORKSHOP / TRAINING / CME / COURSES ───────────────────── -->
+      <section class="section">
+        <h2>Workshop/Training/CME/Courses Attended</h2>
+
+        <div class="year-label">2022</div>
+        <ul>
+          <li>Basic Techniques in Industrial Microbiology and Biotechnology, 19th-22nd Jan, CSIR-IIIM, Jammu, India.</li>
+        </ul>
+
+        <div class="year-label">2020</div>
+        <ul>
+          <li>Attended webinar on topic “Support Breastfeeding for A Healthier Planet” on 7th August 2020 organised by Department of Community Medicine and School of Public Health, PGIMER, Chandigarh, India.</li>
+          <li>Attended webinar on topic “Herb &amp; Nutraceuticals as Immune Boosters” on 14th October 2020 organised by Sardar Bhagwan Singh University, Balawala, Dehradun, India.</li>
+        </ul>
+      </section>
+
+      <!-- ─── AWARDS ────────────────────────────────────────────────── -->
+      <section class="section">
+        <h2>Awards</h2>
+
+        <div class="year-label">2020</div>
+        <ul>
+          <li><strong>3rd Position </strong> in BMLT at Sardar Bhagwan Singh Post Graduate Institute Biomedical Research Science, Balawala, Dehradun, India.</li>
+        </ul>
+      </section>
+
+      <!-- ─── REFERENCES ────────────────────────────────────────────── -->
+      <section class="section">
+        <h2>References (Available on Request)</h2>
+        <ul>
+          <li>Dr Poonam Khanna, Additional Professor, Department of Community Medicine and School of Public Health, PGIMER - <a href="mailto:poonamkhanna05@gmail.com">poonamkhanna05@gmail.com</a></li>
+          <li>Dr Kanthi Kiran Kondepudi, Scientist-E, National Agri-Food Biotechnology Institute, Mohali, Punjab, India - <a href="mailto:kiran@nabi.res.in">kiran@nabi.res.in</a></li>
+          <li>Dr Savitesh Kushwaha, Statistician, TANUH-Indian Institute of Science, Bangaluru, Karnataka - <a href="mailto:savitesh.kushwaha@tanuh.ai">savitesh.kushwaha@tanuh.ai</a></li>
+          <li>Dr Meetali Singh, Assistant Professor, Department of Developmetal Biology and Genetics, IISc, Bengaluru, karnataka - <a href="mailto:meetalisinghz@iisc.ac.in">meetalisingh@iisc.ac.in</a></li>
+        </ul>
+      </section>
+
+    </main>
+  </div><!-- /.page-wrap -->
+
+</body>
+</html>
